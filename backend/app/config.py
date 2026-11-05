@@ -3,7 +3,7 @@ from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
     database_url: str = 'sqlite:///./app.db'
-    secret_key: str = 'dev-secret'
+    secret_key: str
     algorithm: str = 'HS256'
     access_token_expire_minutes: int = 60 * 24
 
@@ -11,4 +11,4 @@ class Settings(BaseSettings):
         env_file = ".env"
         env_file_encoding = "utf-8"
 
-settings: Settings = Settings()
+settings: Settings = Settings() # pyright: ignore[reportCallIssue]
