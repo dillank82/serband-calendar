@@ -8,7 +8,7 @@ from app.schemas.auth import AdminRead
 def get_current_admin(token: str) -> AdminRead:
     credentials_exception = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
-        detail='Ошибка авторизации',
+        detail='Authorization error',
         headers={'WWW-Authenticate': 'Bearer'}
     )
 
