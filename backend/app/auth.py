@@ -15,7 +15,7 @@ def get_current_admin(token: str) -> AdminRead:
     try:
         payload = jwt.decode(token, settings.secret_key, settings.algorithm)
         id: str | None = payload.get('sub')
-        username: str | None = payload.get('userame')
+        username: str | None = payload.get('username')
 
         if username is None or id is None:
             raise credentials_exception
