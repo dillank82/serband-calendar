@@ -22,5 +22,5 @@ def get_current_admin(token: str) -> AdminRead:
 
         return AdminRead(id=int(id), username=username)
 
-    except jwt.PyJWTError:
+    except (jwt.PyJWTError, ValueError):
         raise credentials_exception
