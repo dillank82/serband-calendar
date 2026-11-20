@@ -8,9 +8,8 @@ class Settings(BaseSettings):
     access_token_expire_minutes: int = 60 * 24
 
     model_config = SettingsConfigDict(
-        env_file=".env",
-        env_file_encoding="utf-8",
-        extra="ignore"
+        env_file='.env', env_file_encoding='utf-8', extra='ignore'
     )
 
-settings: Settings = Settings() # pyright: ignore[reportCallIssue]
+
+settings: Settings = Settings()  # pyright: ignore[reportCallIssue]

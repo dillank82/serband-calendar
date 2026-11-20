@@ -1,5 +1,5 @@
-from fastapi import HTTPException, status
 import jwt
+from fastapi import HTTPException, status
 
 from app.config import settings
 from app.schemas.auth import AdminRead
@@ -9,7 +9,7 @@ def get_current_admin(token: str) -> AdminRead:
     credentials_exception = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
         detail='Authorization error',
-        headers={'WWW-Authenticate': 'Bearer'}
+        headers={'WWW-Authenticate': 'Bearer'},
     )
 
     try:

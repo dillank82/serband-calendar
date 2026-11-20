@@ -7,22 +7,24 @@ from app.database import get_db
 from app.models import Admin
 from app.security import create_access_token, verify_password
 
-
 app = FastAPI()
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl='/login')
 
+
 @app.post('/login')
-def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
+def login(
+    form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)  # noqa: B008
+):
     query = select(Admin).where(Admin.username == form_data.username)
     admin = db.execute(query).scalar_one_or_none()
 
     if not admin or not verify_password(form_data.password, admin.hashed_password):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Incorrect login or password",
-            headers={"WWW-Authenticate": "Bearer"},
+            detail='Incorrect login or password',
+            headers={'WWW-Authenticate': 'Bearer'},
         )
 
     access_token = create_access_token(id=admin.id, username=admin.username)
-    return {"access_token": access_token, "token_type": "bearer"}
+    return {'access_token': access_token, 'token_type': 'bearer'}
