@@ -3,14 +3,12 @@ import sys
 
 from sqlalchemy import select
 
-from app.database import Base, SessionLocal, engine
+from app.database import SessionLocal
 from app.models import Admin
 from app.security import hash_password
 
 
 def main() -> None:
-    Base.metadata.create_all(bind=engine)
-
     username = input('Username: ').strip()
     password = getpass.getpass('Password: ')
 
