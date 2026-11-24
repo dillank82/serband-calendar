@@ -8,21 +8,24 @@ from app.models import Admin
 from app.security import hash_password
 
 
-def main() -> None:
-    username = input('Username: ').strip()
-    password = getpass.getpass('Password: ')
-
+def create_admin(username: str, password: str) -> None:
     if not username or not password:
         sys.exit('Username and password are required')
 
-    with SessionLocal() as db:
-        if db.scalar(select(Admin).where(Admin.username == username)):
+    with SessionLocal() as session:
+        if session.scalar(select(Admin).where(Admin.username == username)):
             sys.exit(f"Admin '{username}' already exists")
 
-        db.add(Admin(username=username, hashed_password=hash_password(password)))
-        db.commit()
+        session.add(Admin(username=username, hashed_password=hash_password(password)))
+        session.commit()
 
     print('Admin created')
+
+
+def main() -> None:
+    username = input('Username: ').strip()
+    password = getpass.getpass('Password: ')
+    create_admin(username, password)
 
 
 if __name__ == '__main__':
