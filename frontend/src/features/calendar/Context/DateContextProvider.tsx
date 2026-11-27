@@ -1,6 +1,6 @@
 import { ReactNode, useState } from "react";
-import { DateContext } from "./dateStore";
-import defaultDate from '../data/realDate'
+import { DateContext } from "./DateContext";
+import defaultDate from '../realDate'
 
 export const DateContextProvider: React.FC<{children: ReactNode}> = ({ children }) => {
     const [realDate, setRealDate] = useState(defaultDate)

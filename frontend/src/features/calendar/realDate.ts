@@ -1,4 +1,4 @@
-import { SerbandDate } from "../SerbandDate";
+import { SerbandDate } from "../../shared/core/SerbandDate"
 
 const defaultRealDate = new SerbandDate(1601, 1, 24)
 const localStorageRealDate = localStorage.getItem('realDate')

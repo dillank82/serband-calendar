@@ -1,6 +1,6 @@
 import './DaysPanel.css'
 import { SerbandDate } from '../../../../shared/core/SerbandDate'
-import { useDateContext } from '../../Context/useDateContext'
+import { useDateContext } from '../../context/useDateContext'
 
 export const DaysPanel = () => {
     const { currentDate, realDate } = useDateContext()

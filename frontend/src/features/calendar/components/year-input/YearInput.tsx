@@ -1,8 +1,8 @@
 import { ChangeEvent, FormEvent, useRef, useState } from "react"
 import { SerbandDate } from "../../../../shared/core/SerbandDate"
 import './YearInput.css'
-import { PopoverError } from "../../../../Components/Popovers/PopoverError/PopoverError"
-import { useDateContext } from "../../Context/useDateContext"
+import { PopoverError } from "../../../../components/popovers/popover-error/PopoverError"
+import { useDateContext } from "../../context/useDateContext"
 import { arrow, autoUpdate, flip, offset, shift, useFloating } from "@floating-ui/react"
 
 export const YearInput = () => {

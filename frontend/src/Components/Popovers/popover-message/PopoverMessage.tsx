@@ -1,5 +1,5 @@
-import { PopoverMessageProps } from "../PopoversInterfaces";
-import { PopoverWrapper } from "../PopoverWrapper/PopoverWrapper";
+import { PopoverMessageProps } from "../popovers.types";
+import { PopoverWrapper } from "../PopoverWrapper";
 import './PopoverMessage.css'
 
 export const PopoverMessage = ({

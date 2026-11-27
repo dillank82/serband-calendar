@@ -1,6 +1,6 @@
-import { useDateContext } from '../../../Context/useDateContext'
+import { useDateContext } from '../../../context/useDateContext'
 import { SerbandDate } from '../../../../../shared/core/SerbandDate'
-import { YearInput } from '../../YearInput/YearInput'
+import { YearInput } from '../../year-input/YearInput'
 import '../Switchers.css'
 import './YearSwitcher.css'
 

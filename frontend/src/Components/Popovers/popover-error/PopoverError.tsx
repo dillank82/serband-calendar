@@ -1,5 +1,5 @@
-import { PopoverErrorProps } from "../PopoversInterfaces"
-import { PopoverMessage } from "../PopoverMessage/PopoverMessage"
+import { PopoverErrorProps } from "../popovers.types"
+import { PopoverMessage } from "../popover-message/PopoverMessage"
 import './PopoverError.css'
 
 export const PopoverError = ({
