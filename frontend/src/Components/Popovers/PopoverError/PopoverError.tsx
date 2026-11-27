@@ -1,4 +1,4 @@
-import { PopoverErrorProps } from "../../../Interfaces/Popovers"
+import { PopoverErrorProps } from "../PopoversInterfaces"
 import { PopoverMessage } from "../PopoverMessage/PopoverMessage"
 import './PopoverError.css'
 

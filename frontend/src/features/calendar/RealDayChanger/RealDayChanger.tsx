@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react"
-import { useDateContext } from "../../Context/useDateContext"
-import { SerbandDate } from "../../SerbandDate"
-import { InputForm } from "../InputForm/InputForm"
+import { InputForm } from "../../../Components/InputForm/InputForm"
+import { useDateContext } from "../../../Context/useDateContext"
+import { SerbandDate } from "../../../shared/core/SerbandDate"
 import './RealDayChanger.css'
 
 interface RealDayChangerProps {

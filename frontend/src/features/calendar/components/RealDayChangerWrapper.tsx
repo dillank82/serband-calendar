@@ -1,6 +1,6 @@
 import { useState } from "react"
-import { RealDayChanger } from "../RealDayChanger/RealDayChanger"
-import { ChangeDaysButton } from "../ChangeDaysButton/ChangeDaysButton"
+import { RealDayChanger } from "./real-day-changer/RealDayChanger"
+import { ChangeDaysButton } from "./change-days-button/ChangeDaysButton"
 
 export const RealDayChangerWrapper = () => {
     const [isChangerOpen, setIsChangerOpen] = useState(false)

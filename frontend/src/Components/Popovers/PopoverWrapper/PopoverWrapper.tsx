@@ -1,5 +1,5 @@
 import { FloatingArrow } from "@floating-ui/react"
-import { PopoverWrapperProps } from "../../../Interfaces/Popovers"
+import { PopoverWrapperProps } from "../PopoversInterfaces"
 
 export const PopoverWrapper = ({
     children,

@@ -1,4 +1,4 @@
-import { PopoverMessageProps } from "../../../Interfaces/Popovers";
+import { PopoverMessageProps } from "../PopoversInterfaces";
 import { PopoverWrapper } from "../PopoverWrapper/PopoverWrapper";
 import './PopoverMessage.css'
 

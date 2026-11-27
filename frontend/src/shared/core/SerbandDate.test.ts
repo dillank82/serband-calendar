@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { SerbandDate } from './SerbandDate';
+import { SerbandDate } from './shared/core/SerbandDate';
 
 describe('SerbandDate', () => {
     it('should overflow to next year if month is >= 12', () => {

@@ -1,5 +1,5 @@
 import './DaysPanel.css'
-import { SerbandDate } from '../../SerbandDate'
+import { SerbandDate } from '../../../../shared/core/SerbandDate'
 import { useDateContext } from '../../Context/useDateContext'
 
 export const DaysPanel = () => {
