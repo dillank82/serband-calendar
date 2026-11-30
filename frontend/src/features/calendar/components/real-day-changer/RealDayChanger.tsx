@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react"
-import { InputForm } from "../../../../components/input-form/InputForm"
+import { InputForm } from "../../../../components/single-field-form/SingleFieldForm"
 import { useDateContext } from "../../context/useDateContext"
 import { SerbandDate } from "../../../../shared/core/SerbandDate"
 import './RealDayChanger.css'

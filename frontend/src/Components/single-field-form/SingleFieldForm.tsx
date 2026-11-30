@@ -1,5 +1,5 @@
 import { ChangeEvent, FormEvent, ReactNode, Ref, useState } from "react"
-import './InputForm.css'
+import './SingleFieldForm.css'
 import { BaseInput } from "../inputs/BaseInput"
 
 interface InputFormProps {
