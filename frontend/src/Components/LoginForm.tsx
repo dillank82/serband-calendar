@@ -10,6 +10,9 @@ export const LoginForm = () => {
         async (_prev: LoginState, formData: FormData): Promise<LoginState> => {
             const username = String(formData.get('username') ?? '')
             const password = String(formData.get('password') ?? '')
+
+            if (!username.trim() || !password) return { error: 'Нужно заполнить все поля', username }
+            
             try {
                 const token = await login(username, password)
                 localStorage.setItem('token', token)
