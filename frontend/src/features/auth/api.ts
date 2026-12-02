@@ -1,7 +1,7 @@
 export const login = async (username: string, password: string) => {
     let res: Response
     try {
-        res = await fetch(`${import.meta.env.VITE_API_URL}/auth/login`, {
+        res = await fetch(`${import.meta.env.VITE_API_URL}/login`, {
             method: 'POST',
             body: new URLSearchParams({ username, password }),
         })
