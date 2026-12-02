@@ -1,0 +1,45 @@
+import { useActionState } from "react"
+import { BaseInput } from "./inputs/BaseInput"
+import { login } from "../features/auth/api";
+
+type LoginState = { error: string | null; username: string }
+
+export const LoginForm = () => {
+    const [state, formAction, isPending] = useActionState(
+        async (_prev: LoginState, formData: FormData): Promise<LoginState> => {
+            const username = String(formData.get('username') ?? '')
+            const password = String(formData.get('password') ?? '')
+            try {
+                const token = await login(username, password)
+                localStorage.setItem('token', token)
+                return { error: null, username }
+            } catch (e: unknown) {
+                const message = e instanceof Error ? e.message : 'Что-то пошло не так'
+                return { error: message, username }
+            }
+        },
+        { error: null, username: '' },
+    )
+
+    return (
+        <form action={formAction}>
+            <BaseInput
+                id='login-username-input'
+                name='username'
+                labelText='Имя пользователя:'
+                autoComplete='username'
+                autoFocus
+                defaultValue={state.username}
+            />
+            <BaseInput
+                id='login-password-input'
+                name='password'
+                labelText='Пароль:'
+                type='password'
+                autoComplete='current-password'
+            />
+            <p role="alert" className="input-error-message">{state.error}</p>
+            <button type="submit" className="submit" disabled={isPending}>{isPending ? 'Авторизация...' : 'Авторизоваться'}</button>
+        </form>
+    )
+}
