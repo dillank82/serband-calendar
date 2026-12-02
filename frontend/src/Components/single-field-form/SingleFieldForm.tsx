@@ -1,6 +1,6 @@
 import { ChangeEvent, FormEvent, ReactNode, Ref, useState } from "react"
 import './SingleFieldForm.css'
-import { BaseInput } from "../inputs/BaseInput"
+import { BaseInput } from "../BaseInput"
 
 interface InputFormProps {
     placeholderText?: string

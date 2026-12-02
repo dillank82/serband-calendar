@@ -1,6 +1,7 @@
 import { useActionState } from "react"
-import { BaseInput } from "./inputs/BaseInput"
-import { login } from "../features/auth/api";
+import { BaseInput } from "./BaseInput"
+import { login } from "../features/auth/api"
+import './error-message.css'
 
 type LoginState = { error: string | null; username: string }
 
@@ -38,7 +39,7 @@ export const LoginForm = () => {
                 type='password'
                 autoComplete='current-password'
             />
-            <p role="alert" className="input-error-message">{state.error}</p>
+            <p role="alert" className="error-message">{state.error}</p>
             <button type="submit" className="submit" disabled={isPending}>{isPending ? 'Авторизация...' : 'Авторизоваться'}</button>
         </form>
     )

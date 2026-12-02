@@ -1,5 +1,5 @@
 import { ComponentProps, FC } from "react"
-import './inputs.css'
+import './error-message.css'
 
 interface BaseInputProps extends ComponentProps<'input'> {
     id: string
@@ -18,7 +18,7 @@ export const BaseInput: FC<BaseInputProps> = ({ id, labelText, error, wrapperCla
                 aria-describedby={`${id}-alert`}
                 aria-invalid={!!error}
             />
-            <p role="alert" id={`${id}-alert`} className="input-error-message">{error}</p>
+            <p role="alert" id={`${id}-alert`} className="error-message">{error}</p>
         </div>
     )
 }
