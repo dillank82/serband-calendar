@@ -2,9 +2,12 @@ from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import jwt
+from fastapi.security import OAuth2PasswordBearer
 from pwdlib import PasswordHash
 
 from app.config import settings
+
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl='/login')
 
 password_hash = PasswordHash.recommended()
 
