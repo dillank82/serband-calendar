@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from fastapi import Depends, FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
@@ -23,8 +25,8 @@ oauth2_scheme = OAuth2PasswordBearer(tokenUrl='/login')
 
 @app.post('/login')
 def login(
-    form_data: OAuth2PasswordRequestForm = Depends(),
-    db: Session = Depends(get_db),  # noqa: B008
+    form_data: Annotated[OAuth2PasswordRequestForm, Depends()],
+    db: Annotated[Session, Depends(get_db)],
 ):
     query = select(Admin).where(Admin.username == form_data.username)
     admin = db.execute(query).scalar_one_or_none()
