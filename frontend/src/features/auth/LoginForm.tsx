@@ -1,7 +1,7 @@
 import { useActionState } from "react"
-import { BaseInput } from "./BaseInput"
-import { login } from "../features/auth/api"
-import './error-message.css'
+import { BaseInput } from "../../components/BaseInput"
+import { login } from "./api"
+import '../../components/error-message.css'
 
 type LoginState = { error: string | null; username: string }
 
