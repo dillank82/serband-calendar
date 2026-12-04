@@ -28,7 +28,6 @@ def test_get_current_admin_success(db_session: Session):
 
     assert isinstance(admin, AdminRead)
     assert admin.id == 42
-    assert admin.username == 'admin'
 
 
 def test_get_current_admin_random_string_token(db_session: Session):
@@ -41,7 +40,6 @@ def test_get_current_admin_expired_token(db_session: Session):
             'exp': datetime.now(UTC)
             - 2 * timedelta(minutes=settings.access_token_expire_minutes),
             'sub': '42',
-            'username': 'admin',
         },
         settings.secret_key,
         settings.algorithm,
@@ -51,7 +49,7 @@ def test_get_current_admin_expired_token(db_session: Session):
 
 @pytest.mark.parametrize(
     'payload',
-    [{'username': 'admin'}, {'sub': '42'}, {'sub': None, 'username': 'superadmin'}, {}],
+    [{'sub': None}, {}],
 )
 def test_get_current_admin_missing_args(payload: dict[str, Any], db_session: Session):
     token = jwt.encode(payload, settings.secret_key, settings.algorithm)
@@ -60,7 +58,7 @@ def test_get_current_admin_missing_args(payload: dict[str, Any], db_session: Ses
 
 def test_get_current_admin_str_id(db_session: Session):
     token = jwt.encode(
-        {'sub': 'average_id', 'username': 'admin'},
+        {'sub': 'average_id'},
         settings.secret_key,
         settings.algorithm,
     )
@@ -69,7 +67,7 @@ def test_get_current_admin_str_id(db_session: Session):
 
 def test_get_current_admin_wrong_secret_key(db_session: Session):
     token = jwt.encode(
-        {'sub': '42', 'username': 'admin'},
+        {'sub': '42'},
         'wrong_secret_key_that_at_least_32_chars_length',
         settings.algorithm,
     )
