@@ -35,5 +35,5 @@ def login(
             headers={'WWW-Authenticate': 'Bearer'},
         )
 
-    access_token = create_access_token(id=admin.id, username=admin.username)
+    access_token = create_access_token(id=admin.id)
     return {'access_token': access_token, 'token_type': 'bearer'}

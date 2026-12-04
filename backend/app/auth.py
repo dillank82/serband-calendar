@@ -21,9 +21,8 @@ def get_current_admin(token: Annotated[str, Depends(oauth2_scheme)], db: Annotat
     try:
         payload = jwt.decode(token, settings.secret_key, [settings.algorithm])
         id: str | None = payload.get('sub')
-        username: str | None = payload.get('username')
 
-        if username is None or id is None:
+        if id is None:
             raise credentials_exception
 
         admin = db.get(Admin, int(id))
