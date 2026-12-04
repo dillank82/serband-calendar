@@ -11,7 +11,10 @@ from app.schemas.auth import AdminRead
 from app.security import oauth2_scheme
 
 
-def get_current_admin(token: Annotated[str, Depends(oauth2_scheme)], db: Annotated[Session, Depends(get_db)]) -> AdminRead:
+def get_current_admin(
+    token: Annotated[str, Depends(oauth2_scheme)],
+    db: Annotated[Session, Depends(get_db)],
+) -> AdminRead:
     credentials_exception = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
         detail='Authorization error',
@@ -19,7 +22,12 @@ def get_current_admin(token: Annotated[str, Depends(oauth2_scheme)], db: Annotat
     )
 
     try:
-        payload = jwt.decode(token, settings.secret_key, [settings.algorithm])
+        payload = jwt.decode(
+            token,
+            settings.secret_key,
+            [settings.algorithm],
+            options={'require': ['exp', 'sub']},
+        )
         id: str | None = payload.get('sub')
 
         if id is None:
@@ -27,7 +35,7 @@ def get_current_admin(token: Annotated[str, Depends(oauth2_scheme)], db: Annotat
 
         admin = db.get(Admin, int(id))
 
-        if admin is None: 
+        if admin is None:
             raise credentials_exception
 
         return AdminRead.model_validate(admin)
