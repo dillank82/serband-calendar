@@ -6,9 +6,11 @@ from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.auth import get_current_admin
 from app.config import settings
 from app.database import get_db
 from app.models import Admin
+from app.schemas.auth import AdminRead
 from app.security import create_access_token, verify_password
 
 app = FastAPI()
@@ -37,3 +39,8 @@ def login(
 
     access_token = create_access_token(id=admin.id)
     return {'access_token': access_token, 'token_type': 'bearer'}
+
+
+@app.get('/me', response_model=AdminRead)
+def me(admin: Annotated[AdminRead, Depends(get_current_admin)]):
+    return admin
