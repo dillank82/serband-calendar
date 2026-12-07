@@ -12,6 +12,8 @@ from app.models import Admin
 from app.schemas.auth import AdminRead
 from app.security import create_access_token
 
+settings_expire_delta = timedelta(minutes=settings.access_token_expire_minutes)
+
 
 def assert_unauthorized(token: str, db_session: Session) -> None:
     with pytest.raises(HTTPException) as exc_info:
@@ -39,8 +41,7 @@ def test_get_current_admin_random_string_token(db_session: Session):
 def test_get_current_admin_expired_token(db_session: Session, admin: Admin):
     token = jwt.encode(
         {
-            'exp': datetime.now(UTC)
-            - 2 * timedelta(minutes=settings.access_token_expire_minutes),
+            'exp': datetime.now(UTC) - 2 * settings_expire_delta,
             'sub': str(admin.id),
         },
         settings.secret_key,
@@ -51,7 +52,7 @@ def test_get_current_admin_expired_token(db_session: Session, admin: Admin):
 
 @pytest.mark.parametrize(
     'payload',
-    [{'sub': None}, {}],
+    [{'sub': None}, {}, {'exp': datetime.now(UTC) + settings_expire_delta}],
 )
 def test_get_current_admin_missing_args(payload: dict[str, Any], db_session: Session):
     token = jwt.encode(payload, settings.secret_key, settings.algorithm)
@@ -60,7 +61,7 @@ def test_get_current_admin_missing_args(payload: dict[str, Any], db_session: Ses
 
 def test_get_current_admin_str_id(db_session: Session):
     token = jwt.encode(
-        {'sub': 'average_id'},
+        {'sub': 'average_id', 'exp': datetime.now(UTC) + settings_expire_delta},
         settings.secret_key,
         settings.algorithm,
     )
@@ -69,7 +70,7 @@ def test_get_current_admin_str_id(db_session: Session):
 
 def test_get_current_admin_wrong_secret_key(db_session: Session, admin: Admin):
     token = jwt.encode(
-        {'sub': str(admin.id)},
+        {'sub': str(admin.id), 'exp': datetime.now(UTC) + settings_expire_delta},
         'wrong_secret_key_that_at_least_32_chars_length',
         settings.algorithm,
     )
