@@ -1,8 +1,9 @@
 import pytest
 from sqlalchemy import StaticPool, create_engine
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy.orm import Session, sessionmaker
 
 from app.database import Base
+from app.models import Admin
 from scripts.init_db import init_db
 
 
@@ -23,3 +24,10 @@ def db_session():
     finally:
         session.close()
         Base.metadata.drop_all(bind=engine)
+
+@pytest.fixture
+def admin(db_session: Session):
+    admin = Admin(username='admin', hashed_password='x')
+    db_session.add(admin)
+    db_session.commit()
+    return admin

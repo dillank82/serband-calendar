@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 
 from app.auth import get_current_admin
 from app.config import settings
+from app.models import Admin
 from app.schemas.auth import AdminRead
 from app.security import create_access_token
 
@@ -21,25 +22,26 @@ def assert_unauthorized(token: str, db_session: Session) -> None:
     assert exc_info.value.headers == {'WWW-Authenticate': 'Bearer'}
 
 
-def test_get_current_admin_success(db_session: Session):
-    token = create_access_token(42)
+def test_get_current_admin_success(db_session: Session, admin: Admin):
+    token = create_access_token(admin.id)
 
-    admin = get_current_admin(token, db_session)
+    current_admin = get_current_admin(token, db_session)
 
-    assert isinstance(admin, AdminRead)
-    assert admin.id == 42
+    assert isinstance(current_admin, AdminRead)
+    assert current_admin.id == admin.id
+    assert current_admin.username == admin.username
 
 
 def test_get_current_admin_random_string_token(db_session: Session):
     assert_unauthorized(token='asdfhgjkl', db_session=db_session)
 
 
-def test_get_current_admin_expired_token(db_session: Session):
+def test_get_current_admin_expired_token(db_session: Session, admin: Admin):
     token = jwt.encode(
         {
             'exp': datetime.now(UTC)
             - 2 * timedelta(minutes=settings.access_token_expire_minutes),
-            'sub': '42',
+            'sub': str(admin.id),
         },
         settings.secret_key,
         settings.algorithm,
@@ -65,9 +67,9 @@ def test_get_current_admin_str_id(db_session: Session):
     assert_unauthorized(token, db_session)
 
 
-def test_get_current_admin_wrong_secret_key(db_session: Session):
+def test_get_current_admin_wrong_secret_key(db_session: Session, admin: Admin):
     token = jwt.encode(
-        {'sub': '42'},
+        {'sub': str(admin.id)},
         'wrong_secret_key_that_at_least_32_chars_length',
         settings.algorithm,
     )
