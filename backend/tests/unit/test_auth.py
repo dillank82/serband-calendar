@@ -75,3 +75,8 @@ def test_get_current_admin_wrong_secret_key(db_session: Session, admin: Admin):
         settings.algorithm,
     )
     assert_unauthorized(token, db_session)
+
+
+def test_get_current_admin_unknown_sub(db_session: Session):
+    token = create_access_token(42)  # no admin with this id
+    assert_unauthorized(token, db_session)
