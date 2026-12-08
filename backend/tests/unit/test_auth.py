@@ -51,11 +51,26 @@ def test_get_current_admin_expired_token(db_session: Session, admin: Admin):
 
 
 @pytest.mark.parametrize(
-    'payload',
-    [{'sub': None}, {}, {'exp': datetime.now(UTC) + settings_expire_delta}],
+    'claim',
+    ['sub', 'exp'],
 )
-def test_get_current_admin_missing_args(payload: dict[str, Any], db_session: Session):
+def test_get_current_admin_missing_args(claim: str, db_session: Session, admin: Admin):
+    payload: dict[str, Any] = {
+        'sub': str(admin.id),
+        'exp': datetime.now(UTC) + settings_expire_delta,
+    }
+    del payload[claim]
+
     token = jwt.encode(payload, settings.secret_key, settings.algorithm)
+    assert_unauthorized(token, db_session)
+
+
+def test_get_current_admin_none_sub(db_session: Session):
+    token = jwt.encode(
+        {'sub': None, 'exp': datetime.now(UTC) + settings_expire_delta},
+        settings.secret_key,
+        settings.algorithm,
+    )
     assert_unauthorized(token, db_session)
 
 
