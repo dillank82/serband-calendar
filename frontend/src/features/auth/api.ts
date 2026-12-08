@@ -1,11 +1,10 @@
+import { apiUrl } from "../../config"
 import { AccessToken, Admin } from "./types"
-
-const baseUrl = import.meta.env.VITE_API_URL
 
 export const login = async (username: string, password: string): Promise<AccessToken> => {
     let res: Response
     try {
-        res = await fetch(`${baseUrl}/login`, {
+        res = await fetch(`${apiUrl}/login`, {
             method: 'POST',
             body: new URLSearchParams({ username, password }),
         })
@@ -23,7 +22,7 @@ export const login = async (username: string, password: string): Promise<AccessT
 export const getCurrentAdmin = async (token: string): Promise<Admin | null> => {
     let res: Response
     try {
-        res = await fetch(`${baseUrl}/me`, {
+        res = await fetch(`${apiUrl}/me`, {
             headers: { Authorization: `Bearer ${token}` }
         })
     } catch {
