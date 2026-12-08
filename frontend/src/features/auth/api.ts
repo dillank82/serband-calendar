@@ -1,9 +1,11 @@
 import { Admin } from "./types"
 
+const baseUrl = import.meta.env.VITE_API_URL
+
 export const login = async (username: string, password: string) => {
     let res: Response
     try {
-        res = await fetch(`${import.meta.env.VITE_API_URL}/login`, {
+        res = await fetch(`${baseUrl}/login`, {
             method: 'POST',
             body: new URLSearchParams({ username, password }),
         })
@@ -21,7 +23,7 @@ export const login = async (username: string, password: string) => {
 export const getCurrentAdmin = async (token: string) => {
     let res: Response
     try {
-        res = await fetch(`${import.meta.env.VITE_API_URL}/me`, {
+        res = await fetch(`${baseUrl}/me`, {
             headers: { Authorization: `Bearer ${token}` }
         })
     } catch {
