@@ -1,8 +1,8 @@
-import { Admin } from "./types"
+import { AccessToken, Admin } from "./types"
 
 const baseUrl = import.meta.env.VITE_API_URL
 
-export const login = async (username: string, password: string) => {
+export const login = async (username: string, password: string): Promise<AccessToken> => {
     let res: Response
     try {
         res = await fetch(`${baseUrl}/login`, {
@@ -20,7 +20,7 @@ export const login = async (username: string, password: string) => {
     return data.access_token
 }
 
-export const getCurrentAdmin = async (token: string) => {
+export const getCurrentAdmin = async (token: string): Promise<Admin | null> => {
     let res: Response
     try {
         res = await fetch(`${baseUrl}/me`, {
