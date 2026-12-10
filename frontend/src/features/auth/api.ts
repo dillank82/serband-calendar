@@ -32,6 +32,20 @@ export const getCurrentAdmin = async (token: string): Promise<Admin | null> => {
     if (res.status === 401) return null
     if (!res.ok) throw new Error(`Ошибка HTTP: ${res.status}`)
 
-    const admin: Admin = await res.json()
+    let admin: Admin
+    try {
+        admin = await res.json()
+    } catch {
+        throw new Error(
+            'Не удалось получить данные (non-JSON response)'
+        )
+    }
+
+    if (
+        !admin
+        || !Number.isInteger(admin.id)
+        || !(typeof admin.username === 'string')
+    ) throw new Error('Неожиданный ответ сервера')
+
     return admin
 }
