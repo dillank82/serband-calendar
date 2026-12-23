@@ -3,11 +3,14 @@ import { BaseInput } from "../../components/BaseInput"
 import { login } from "./api"
 import '../../components/error-message.css'
 import { useNavigate } from "react-router"
+import { useAuth } from "./context/auth-context"
 
 type LoginState = { error: string | null; username: string }
 
 export const LoginForm = () => {
     const navigate = useNavigate()
+    const { signIn } = useAuth()
+
     const [state, formAction, isPending] = useActionState(
         async (_prev: LoginState, formData: FormData): Promise<LoginState> => {
             const username = String(formData.get('username') ?? '')
@@ -17,7 +20,7 @@ export const LoginForm = () => {
             
             try {
                 const token = await login(username, password)
-                localStorage.setItem('token', token)
+                signIn(token)
                 navigate('/admin', { replace: true })
                 return { error: null, username }
             } catch (e: unknown) {
