@@ -8,8 +8,7 @@ export const requireAdmin = async (): Promise<Admin> => {
 
     const admin = await getCurrentAdmin(token)
     if (admin === null) {
-        localStorage.removeItem('token')
-        throw redirect('/login')
+        throw redirect('/login?expired=1')
     }
     return admin
 }

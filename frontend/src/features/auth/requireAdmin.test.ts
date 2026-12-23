@@ -13,12 +13,12 @@ beforeEach(() => {
 describe('requireAdmin', () => {
     const testToken = '235246t4jkjijgto4tg87437th4'
 
-    const expectRedirect = async () => {
+    const expectRedirect = async (params: string = '') => {
         const thrown: Response = await requireAdmin().catch(e => e)
 
         expect(thrown).toBeInstanceOf(Response)
         expect(thrown.status).toBe(302)
-        expect(thrown.headers.get('Location')).toContain('/login')
+        expect(thrown.headers.get('Location')).toBe(`/login${params}`)
     }
 
     it('returns admin when gets it by token', async () => {
@@ -40,16 +40,11 @@ describe('requireAdmin', () => {
         expect(getCurrentAdmin).not.toHaveBeenCalled()
     })
 
-    it('throws redirect when gets null instead of admin and removes token from localStorage', async () => {
+    it('throws redirect with expired parameter when gets null instead of admin', async () => {
         vi.mocked(getCurrentAdmin).mockResolvedValueOnce(null)
         localStorage.setItem('token', testToken)
 
-        const sideValue = 'stays-unaffected'
-        localStorage.setItem('sideValue', sideValue)
-
-        await expectRedirect()
-        expect(localStorage.getItem('token')).toBeNull()
-        expect(localStorage.getItem('sideValue')).toBe(sideValue) // make sure it removes value, not clear all storage
+        await expectRedirect('?expired=1')
     })
 
     it('rethrows network failure and keeps token', async () => {
