@@ -1,6 +1,6 @@
 import { redirect } from "react-router"
-import { getCurrentAdmin } from "./api"
-import { Admin } from "./types"
+import { getCurrentAdmin } from "../api/api"
+import { Admin } from "../types"
 
 export const requireAdmin = async (): Promise<Admin> => {
     const token = localStorage.getItem('token')

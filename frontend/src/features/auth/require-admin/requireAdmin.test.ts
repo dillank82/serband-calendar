@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { requireAdmin } from "./requireAdmin";
-import { getCurrentAdmin } from "./api";
-import { Admin } from "./types";
+import { getCurrentAdmin } from "../api/api";
+import { Admin } from "../types";
 
 vi.mock('./api')
 

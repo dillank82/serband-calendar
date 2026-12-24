@@ -1,5 +1,5 @@
-import { apiUrl } from "../../config"
-import { AccessToken, Admin } from "./types"
+import { apiUrl } from "../../../config"
+import { AccessToken, Admin } from "../types"
 
 export const login = async (username: string, password: string): Promise<AccessToken> => {
     let res: Response

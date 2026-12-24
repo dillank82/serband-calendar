@@ -3,7 +3,7 @@ import { CalendarPage } from "../pages/CalendarPage";
 import { LoginPage } from "../pages/LoginPage";
 import { AdminPage } from "../pages/AdminPage";
 import { RouteError } from "../components/RouteError";
-import { requireAdmin } from "../features/auth/requireAdmin";
+import { requireAdmin } from "../features/auth/require-admin/requireAdmin";
 import { RootLayout } from "../components/root-layout/RootLayout";
 
 export const router = createBrowserRouter([
